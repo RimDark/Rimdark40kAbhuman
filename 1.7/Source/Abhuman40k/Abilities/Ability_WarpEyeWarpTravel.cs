@@ -130,7 +130,7 @@ public class Ability_WarpEyeWarpTravel : VEF.Abilities.Ability
         {
             if (!travelingPawn.IsWorldPawn())
             {
-                travelingPawn.ExitMap(false, Rot4.Invalid);
+                ExitMapIntoWarp(travelingPawn);
             }
         }
 
@@ -146,6 +146,46 @@ public class Ability_WarpEyeWarpTravel : VEF.Abilities.Ability
         {
             caravan.RemoveAllPawns();
             caravan.Destroy();
+        }
+    }
+
+    /// <summary>
+    /// Takes the pawn off the map as a teleport rather than a walk-off. Without the teleporting flag,
+    /// ExitMap treats a prisoner leaving outside a caravan as an escape. It also resets prisoner
+    /// interactions to maintain only, so those are put back once the pawn is in the warp.
+    /// </summary>
+    private static void ExitMapIntoWarp(Pawn travelingPawn)
+    {
+        PrisonerInteractionModeDef exclusiveInteraction = null;
+        List<PrisonerInteractionModeDef> nonExclusiveInteractions = null;
+        var guest = travelingPawn.guest;
+        if (travelingPawn.IsPrisonerOfColony && guest != null)
+        {
+            exclusiveInteraction = guest.ExclusiveInteractionMode;
+            nonExclusiveInteractions = DefDatabase<PrisonerInteractionModeDef>.AllDefsListForReading
+                .Where(def => def.isNonExclusiveInteraction && guest.IsInteractionEnabled(def))
+                .ToList();
+        }
+
+        travelingPawn.teleporting = true;
+        try
+        {
+            travelingPawn.ExitMap(false, Rot4.Invalid);
+        }
+        finally
+        {
+            travelingPawn.teleporting = false;
+        }
+
+        if (exclusiveInteraction == null || !travelingPawn.IsPrisonerOfColony)
+        {
+            return;
+        }
+
+        guest.SetExclusiveInteraction(exclusiveInteraction);
+        foreach (var interaction in nonExclusiveInteractions)
+        {
+            guest.ToggleNonExclusiveInteraction(interaction, true);
         }
     }
 
