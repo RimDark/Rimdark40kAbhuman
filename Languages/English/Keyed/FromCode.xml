@@ -62,15 +62,15 @@
     <BEWH.Abhuman.Conditional.StatsReport_FeetUncovered>feet uncovered</BEWH.Abhuman.Conditional.StatsReport_FeetUncovered>
 
     <!-- Navigator critical reactor -->
-    <BEWH.Abhuman.Reactor.Destabilized>The grav-engine has become unstable and is about to explode. Evacuate immediately!</BEWH.Abhuman.Reactor.Destabilized>
+    <BEWH.Abhuman.Reactor.Destabilized>The plasma reactor has become unstable and is about to explode. Evacuate immediately!</BEWH.Abhuman.Reactor.Destabilized>
     <BEWH.Abhuman.Reactor.InspectDormant>Reactor dormant.</BEWH.Abhuman.Reactor.InspectDormant>
     <BEWH.Abhuman.Reactor.InspectUnstable>Containment failing.</BEWH.Abhuman.Reactor.InspectUnstable>
-    <BEWH.Abhuman.Reactor.DetonationLetterLabel>Grav-engine detonation</BEWH.Abhuman.Reactor.DetonationLetterLabel>
-    <BEWH.Abhuman.Reactor.DetonationLetterText>The wounded grav-engine has torn itself apart. Everything short of the most resilient construction within the blast has been leveled.</BEWH.Abhuman.Reactor.DetonationLetterText>
+    <BEWH.Abhuman.Reactor.DetonationLetterLabel>Plasma reactor detonation</BEWH.Abhuman.Reactor.DetonationLetterLabel>
+    <BEWH.Abhuman.Reactor.DetonationLetterText>The wounded plasma reactor has torn itself apart. Everything short of the most resilient construction within the blast has been leveled.</BEWH.Abhuman.Reactor.DetonationLetterText>
     <BEWH.Abhuman.Reactor.SalvagersLetterLabel>Salvagers inbound</BEWH.Abhuman.Reactor.SalvagersLetterLabel>
-    <BEWH.Abhuman.Reactor.SalvagersLetterText>The gravship's death throes have not gone unnoticed. A band from {0} is closing on the wreck, and they are here for whatever they can strip out of it before it goes up.</BEWH.Abhuman.Reactor.SalvagersLetterText>
+    <BEWH.Abhuman.Reactor.SalvagersLetterText>The ship's death throes have not gone unnoticed. A band from {0} is closing on the wreck, and they are here for whatever they can strip out of it before it goes up.</BEWH.Abhuman.Reactor.SalvagersLetterText>
     <BEWH.Abhuman.Reactor.TurretMachineSpiritRefuses>The wreck's machine spirit will not relinquish its guns.</BEWH.Abhuman.Reactor.TurretMachineSpiritRefuses>
-    <BEWH.Abhuman.Reactor.HullBreached>The hull has been breached. The grav-engine's containment collapses at once!</BEWH.Abhuman.Reactor.HullBreached>
+    <BEWH.Abhuman.Reactor.HullBreached>The hull has been breached. The plasma reactor's containment collapses at once!</BEWH.Abhuman.Reactor.HullBreached>
     <BEWH.Abhuman.NavigatorRescue.IntroLetterLabel>Rogue Trader wreck</BEWH.Abhuman.NavigatorRescue.IntroLetterLabel>
     <BEWH.Abhuman.NavigatorRescue.IntroLetterText>You discover the wreck of a Rogue Trader vessel, equipped with an experimental, highly unstable reactor.\n\nSuch reactors are found aboard vessels equipped with cloaking fields. Engaging in combat while carrying one is tantamount to suicide, as even minor damage can destabilize the reactor, with potentially catastrophic consequences.\n\nIt is nothing short of a miracle that the surrounding area has not already been reduced to a massive crater. Proceed with extreme caution.</BEWH.Abhuman.NavigatorRescue.IntroLetterText>
     <BEWH.Abhuman.NavigatorRescue.PickedUpLetterLabel>Reactor destabilized</BEWH.Abhuman.NavigatorRescue.PickedUpLetterLabel>

@@ -4,8 +4,8 @@
   <!-- Navigator critical reactor -->
   <ThingDef ParentName="BuildingBase">
     <defName>BEWH_NavigatorCriticalReactor</defName>
-    <label>grav-engine (critical)</label>
-    <description>The wounded heart of a gravship. Its containment field is holding, for now, on nothing but inertia and the Omnissiah's indulgence. Disturb it and it will not hold for long.</description>
+    <label>plasma reactor (critical)</label>
+    <description>Despite their immense energy output for such a compact device, these reactors are notoriously unstable when subjected to any form of external interference.\n\nThis unit is still operational, continuing to power the vessel's systems. However, something about it looks deeply concerning.</description>
     <thingClass>Abhuman40k.Building_CriticalReactor</thingClass>
 
     <graphicData>
@@ -41,7 +41,7 @@
 
     <comps>
       <li Class="Abhuman40k.CompProperties_CriticalReactor">
-        <ticksToExplode>10000</ticksToExplode>
+        <ticksToExplode>7200</ticksToExplode>
         <destabilizeEffecter>BEWH_NavigatorReactorDestabilize</destabilizeEffecter>
 
         <unstableGraphicData>
@@ -53,15 +53,15 @@
         <glowStops>
           <li>
             <progress>0.0</progress>
-            <color>(60,255,90,0)</color>
+            <color>(120,0,0,0)</color>
           </li>
           <li>
             <progress>0.6</progress>
-            <color>(255,150,40,0)</color>
+            <color>(180,0,0,0)</color>
           </li>
           <li>
             <progress>1.0</progress>
-            <color>(255,40,30,0)</color>
+            <color>(255,0,0,0)</color>
           </li>
         </glowStops>
         <glowUpdateInterval>60</glowUpdateInterval>
