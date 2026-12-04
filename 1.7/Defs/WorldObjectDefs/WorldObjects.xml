@@ -4,7 +4,7 @@
   <WorldObjectDef>
     <defName>BEWH_NavigatorWarpTravel</defName>
     <label>warp travel</label>
-    <description>A group of warp traveling people.</description>
+    <description>A group of people traveling through the warp.</description>
     <worldObjectClass>Abhuman40k.WarpTravelWorldObject</worldObjectClass>
     <texture>NoTex</texture>
     <useDynamicDrawer>false</useDynamicDrawer>

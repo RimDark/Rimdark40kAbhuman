@@ -89,7 +89,7 @@
     <!-- Beastman: Horns (extracted from GoatPhysique) -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_BeastmanHorns</defName>
-        <label>beastmen horns</label>
+        <label>beastman horns</label>
         <description>Carriers of this gene have horns on their heads that resemble those of a goat.</description>
         <iconPath>UI/Genes/Beastmen/BEWH_BeastmenHorns</iconPath>
         <biostatCpx>1</biostatCpx>
@@ -229,7 +229,7 @@
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_BeastmanHerdstoneAffinity</defName>
         <label>herdstone affinity</label>
-        <description>Carriers of this gene possess a deep affinity for the Herdstone, drawing strength and vitality from its presence. As long as a Herdstone is present in the colony, they become faster, more resilient, and more capable in combat, while their minds remain unusually receptive to learning. When within the Herdstone's aura, they gain an additional surge of strength and vitality.</description>
+        <description>Carriers of this gene possess a deep affinity for the herdstone, drawing strength and vitality from its presence. As long as a herdstone is present in the colony, they become faster, more resilient, and more capable in combat, while their minds remain unusually receptive to learning. When within the herdstone's aura, they gain an additional surge of strength and vitality.</description>
         <iconPath>UI/Genes/Beastmen/BEWH_HerdstoneAffinity</iconPath>
         <biostatCpx>1</biostatCpx>
         <biostatMet>1</biostatMet>
@@ -423,7 +423,7 @@
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_MinotaurHerdstoneBorn</defName>
         <label>herdstone born</label>
-        <description>Carriers of this gene are born of the Herdstone, their bodies shaped by its influence. They are incapable of reproduction, but gain greater speed, resilience, and physical strength while a Herdstone is present in the colony.</description>
+        <description>Carriers of this gene are born of the herdstone, their bodies shaped by its influence. They are incapable of reproduction, but gain greater speed, resilience, and physical strength while a herdstone is present in the colony.</description>
         <iconPath>UI/Genes/Beastmen/BEWH_HerdstoneBorn</iconPath>
         <biostatCpx>1</biostatCpx>
         <biostatMet>0</biostatMet>

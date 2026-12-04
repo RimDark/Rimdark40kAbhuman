@@ -81,7 +81,7 @@
     <!-- Ogryn: Slow Witted -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_OgrynSlowWitted</defName>
-        <label>slow witted</label>
+        <label>slow-witted</label>
         <description>Carriers of this gene have difficulties even with the simplest tasks. They find it extremely hard to focus on work that requires even a relatively small amount of intellectual effort.</description>
         <iconPath>UI/Genes/Ogryn/BEWH_SlowWitted</iconPath>
         <geneClass>Core40k.Gene_DisabledBy</geneClass>

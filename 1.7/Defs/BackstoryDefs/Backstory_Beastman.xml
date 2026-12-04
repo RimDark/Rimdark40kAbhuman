@@ -122,8 +122,8 @@
 
   <BackstoryDef>
     <defName>BEWH_BeastmanAdult</defName>
-    <title>herdstone Beastman</title>
-    <titleShort>herdstone Beastman</titleShort>
+    <title>herdstone beastman</title>
+    <titleShort>herdstone beastman</titleShort>
     <description>[PAWN_nameDef] matured quickly in the Warp, learning how to slaughter and nothing else.</description>
     <slot>Adulthood</slot>
     <spawnCategories>

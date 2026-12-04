@@ -13,7 +13,7 @@
             <li>BEWH_BeastmanFactionChieftan</li>
         </fixedLeaderKinds>
         <leaderTitle>Chieftain</leaderTitle>
-        <fixedName>Beastman Horde</fixedName>
+        <fixedName>Beastmen Horde</fixedName>
 
         <settlementGenerationWeight>1</settlementGenerationWeight>
         <requiredCountAtGameStart>1</requiredCountAtGameStart>
@@ -141,7 +141,7 @@
         <defName>BEWH_BeastmanFactionNameMaker</defName>
         <rulePack>
             <rulesStrings>
-                <li>r_name->Beastmen Hordes</li>
+                <li>r_name->Beastmen Horde</li>
             </rulesStrings>
         </rulePack>
     </RulePackDef>

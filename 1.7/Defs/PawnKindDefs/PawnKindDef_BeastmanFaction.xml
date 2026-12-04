@@ -98,7 +98,7 @@
     <!-- Faction Shaman -->
     <PawnKindDef ParentName="BEWH_BeastmanPawnBase">
         <defName>BEWH_BeastmanFactionBeastmanShaman</defName>
-        <label>beastman</label>
+        <label>beastman shaman</label>
         <combatPower>60</combatPower>
         <initialWillRange>8~20</initialWillRange>
         <initialResistanceRange>8~20</initialResistanceRange>
@@ -161,7 +161,7 @@
     <!-- Faction Chieftan -->
     <PawnKindDef ParentName="BEWH_BeastmanPawnBase">
         <defName>BEWH_BeastmanFactionChieftan</defName>
-        <label>chieftan</label>
+        <label>chieftain</label>
         <combatPower>200</combatPower>
         <initialWillRange>65~80</initialWillRange>
         <initialResistanceRange>65~80</initialResistanceRange>

@@ -11,28 +11,28 @@
     </requiredGenes>
     <stages>
       <li>
-        <label>All alone</label>
-        <description>I'm all alone and have no one to share anything with..</description>
+        <label>all alone</label>
+        <description>I'm all alone and have no one to share anything with.</description>
         <baseMoodEffect>-5</baseMoodEffect>
       </li>
       <li>
-        <label>Few friends</label>
-        <description>At least i have someone to share stuff with</description>
+        <label>few friends</label>
+        <description>At least I have someone to share things with.</description>
         <baseMoodEffect>-3</baseMoodEffect>
       </li>
       <li>
-        <label>Some friends</label>
-        <description>I have some people to share things with, but more could do!</description>
+        <label>some friends</label>
+        <description>I have some people to share things with, but more would be nice!</description>
         <baseMoodEffect>0</baseMoodEffect>
       </li>
       <li>
-        <label>Bunch of friends</label>
-        <description>A whole lot to share different things with, i like it!</description>
+        <label>bunch of friends</label>
+        <description>A whole lot of people to share things with. I like it!</description>
         <baseMoodEffect>3</baseMoodEffect>
       </li>
       <li>
-        <label>Lots of friends</label>
-        <description>I have a lot of people to share things and have fun with, weee</description>
+        <label>lots of friends</label>
+        <description>I have a lot of people to share things and have fun with. Weee!</description>
         <baseMoodEffect>5</baseMoodEffect>
       </li>
     </stages>

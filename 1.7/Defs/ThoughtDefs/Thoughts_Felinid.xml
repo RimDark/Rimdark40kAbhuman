@@ -36,7 +36,7 @@
     <validWhileDespawned>true</validWhileDespawned>
     <stages>
       <li>
-        <label>Cute UwU</label> <!-- Are we leaving this in prod? (ó﹏ò｡) -->
+        <label>cute</label>
         <baseOpinionOffset>15</baseOpinionOffset>
       </li>
     </stages>

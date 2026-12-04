@@ -4,7 +4,7 @@
     <!-- Biochemical Ogryn Neural Enhancer - B.O.N.E. -->
     <RecipeDef ParentName="SurgeryFlesh">
         <defName>BEWH_OgrynBONER</defName>
-        <label>Install BONE</label>
+        <label>install BONE</label>
         <description>The Biochemical Ogryn Neural Enhancement Regulator, or BONE for short, is a specialized implant that can be installed into an Ogryn's pituitary gland through a specialized medical procedure. It enhances the recipient's intellectual capabilities to a somewhat decent level.</description>
         <jobString>Giving {0} a BONE</jobString>
         <workerClass>Abhuman40k.Recipe_Boner</workerClass>

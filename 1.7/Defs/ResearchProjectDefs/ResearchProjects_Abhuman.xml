@@ -4,7 +4,7 @@
   <!-- Herdstone -->
   <ResearchProjectDef ParentName="BEWH_AbhumanResearchBase">
     <defName>BEWH_Herdstones</defName>
-    <label>Herdstones</label>
+    <label>herdstones</label>
     <description>Unlocks the ability to construct herdstones.</description>
     <techLevel>Animal</techLevel>
     <prerequisites>
@@ -14,7 +14,7 @@
     <researchViewX>0</researchViewX>
     <researchViewY>4</researchViewY>
     <discoveredLetterTitle>About: Herdstones</discoveredLetterTitle>
-    <discoveredLetterText>You now have the knowledge to create Herdstones. With Herdstone you can summon Minotaurs by having pawns with the "Herdstone Affinity" gene do ritual work at the Herdstone.</discoveredLetterText>
+    <discoveredLetterText>You now have the knowledge to create herdstones. With a herdstone you can summon Minotaurs by having pawns with the "Herdstone Affinity" gene do ritual work at it.</discoveredLetterText>
   </ResearchProjectDef>
 
 </Defs>

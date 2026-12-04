@@ -34,11 +34,11 @@
             <AbilityDef>BEWH_NavigatorHeldInGaze</AbilityDef>
         </descriptionHyperlinks>
         <customEffectDescriptions>
-            <li>Reveals psychically concealed creatures within 12.9 tiles, so long as the warp eye is uncovered.</li>
+            <li>Reveals psychically concealed creatures within 16.9 tiles, so long as the warp eye is uncovered.</li>
         </customEffectDescriptions>
         <modExtensions>
             <li Class="Abhuman40k.DefModExtension_RevealsInvisible">
-                <radius>12.9</radius>
+                <radius>16.9</radius>
                 <psychicSensitivityFactor>0.5</psychicSensitivityFactor>
                 <requiresLineOfSight>true</requiresLineOfSight>
                 <hostileOnly>false</hostileOnly>
@@ -89,7 +89,7 @@
             <BEWH_ShipEvasionSkillOffset>3</BEWH_ShipEvasionSkillOffset>
         </statOffsets>
         <customEffectDescriptions>
-            <li>Gives ability: Warp travel</li>
+            <li>Gives ability: course untraveled</li>
         </customEffectDescriptions>
         <descriptionHyperlinks>
             <VEF.Abilities.AbilityDef>BEWH_NavigatorWarpTravel</VEF.Abilities.AbilityDef>
@@ -125,7 +125,7 @@
     <!-- Navigator: Long Lived -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_NavigtorLongLived</defName>
-        <label>long lived</label>
+        <label>long-lived</label>
         <description>Carriers of this gene age at a fraction of the ordinary rate past adulthood. Navigators are expected to outlive the ships they first charted a course for, and most do.</description>
         <iconPath>UI/Genes/Navigator/BEWH_Long-lived</iconPath>
         <biostatCpx>3</biostatCpx>
@@ -183,7 +183,7 @@
     <!-- Navigator: House Achelieux -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_NavigtorHouseAchelieux</defName>
-        <label>house achelieux</label>
+        <label>House Achelieux</label>
         <description>Carriers of this gene descend from House Achelieux, long famed among the Navis Nobilite for finding shorter passages through the warp than tradition allowed. Their translations run shorter and their vessels' engines recover faster.</description>
         <iconPath>UI/Genes/Navigator/BEWH_HouseAchelieux</iconPath>
         <biostatCpx>1</biostatCpx>
@@ -200,7 +200,7 @@
     <!-- Navigator: House Belisarius -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_NavigtorHouseBelisarius</defName>
-        <label>house belisarius</label>
+        <label>House Belisarius</label>
         <description>Carriers of this gene descend from House Belisarius, whose Navigators have kept a personal guard at their side since the Great Crusade. They can bind one companion to that duty, and their gaze is wide enough to carry a fuller retinue through the warp than most.</description>
         <iconPath>UI/Genes/Navigator/BEWH_HouseBelisarius</iconPath>
         <biostatCpx>1</biostatCpx>
@@ -223,7 +223,7 @@
     <!-- Navigator: House Brobantis -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_NavigtorHouseBrobantis</defName>
-        <label>house brobantis</label>
+        <label>House Brobantis</label>
         <description>Carriers of this gene descend from House Brobantis, an old mercantile power whose Navigators are renowned for their steady and reliable journeys rather than their speed. Their translations are much calmer than most, their vessels travel further on less fuel, and their caravans maintain a faster pace.</description>
         <iconPath>UI/Genes/Navigator/BEWH_HouseBrobantis</iconPath>
         <biostatCpx>1</biostatCpx>
@@ -242,7 +242,7 @@
     <!-- Navigator: House Castana -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_NavigtorHouseCastana</defName>
-        <label>house castana</label>
+        <label>House Castana</label>
         <description>Carriers of this gene descend from House Castana, a house with a rare reputation for warmth among the Navis Nobilite. Whatever sets other Navigators apart in an unsettling way seems not to touch them at all.</description>
         <iconPath>UI/Genes/Navigator/BEWH_HouseCastana</iconPath>
         <biostatCpx>1</biostatCpx>

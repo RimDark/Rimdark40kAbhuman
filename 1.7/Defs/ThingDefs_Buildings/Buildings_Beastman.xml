@@ -54,7 +54,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>BEWH_HerdstonePlayer</defName>
     <label>herdstone</label>
-    <description>The Beastmen's Sacred Menhir. These monuments are the centerpiece of any Beastmen settlement. No one fully understands how they work, but their presence strengthens the Beastmen, binding the herd together and enhancing their primal power. When Beastmen are in close proximity to the Herdstone, they become stronger than ever before.</description>
+    <description>The Beastmen's sacred menhir. These monuments are the centerpiece of any Beastmen settlement. No one fully understands how they work, but their presence strengthens the Beastmen, binding the herd together and enhancing their primal power. When Beastmen are in close proximity to the herdstone, they become stronger than ever before.</description>
     <thingClass>Abhuman40k.Building_Herdstone</thingClass>
     <rotatable>false</rotatable>
     <altitudeLayer>BuildingOnTop</altitudeLayer>
@@ -128,7 +128,7 @@
   <ThingDef ParentName="BuildingBase">
     <defName>BEWH_HerdstoneConduitPlayer</defName>
     <label>herdstone marker</label>
-    <description>Small stone markers etched with ancient runes, these serve as conduits for the Herdstone's power. Each of these markers extends the reach of the Herdstone, spreading its influence across a wider area. However, the Herdstone's power is finite and remains unchanged, so the more markers are raised, the more thinly its strength is spread. A greater number of markers provides broader coverage, but weaker protection in any given place.\n\nThe number of markers depends on how many colonists with the 'Herdstone Affinity' gene are on this map: 2 for the first marker, then 4, 5, 7, 9, 10, 14, 17 and 20 for each one after, up to 9 markers.</description>
+    <description>Small stone markers etched with ancient runes, these serve as conduits for the herdstone's power. Each of these markers extends the reach of the herdstone, spreading its influence across a wider area. However, the herdstone's power is finite and remains unchanged, so the more markers are raised, the more thinly its strength is spread. A greater number of markers provides broader coverage, but weaker protection in any given place.\n\nThe number of markers depends on how many colonists with the 'Herdstone Affinity' gene are on this map: 2 for the first marker, then 4, 5, 7, 9, 10, 14, 17 and 20 for each one after, up to 9 markers.</description>
     <thingClass>Abhuman40k.Building_HerdstoneConduit</thingClass>
     <containedPawnsSelectable>true</containedPawnsSelectable>
     <altitudeLayer>Building</altitudeLayer>

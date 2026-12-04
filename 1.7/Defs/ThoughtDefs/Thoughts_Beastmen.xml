@@ -7,13 +7,13 @@
     <developmentalStageFilter>Baby, Child, Adult</developmentalStageFilter>
     <stages>
       <li>
-        <label>Occult Rituals</label>
-        <description>One of the other colonist are doing some ominous ritual like thing at that weird stone...</description>
+        <label>occult ritual</label>
+        <description>One of the other colonists is performing some ominous ritual at that weird stone...</description>
         <baseMoodEffect>-15</baseMoodEffect>
       </li>
       <li>
-        <label>Occult Rituals</label>
-        <description>One of my kin are bringing more of us into this world!</description>
+        <label>occult ritual</label>
+        <description>One of my kin is bringing more of us into this world!</description>
         <baseMoodEffect>4</baseMoodEffect>
       </li>
     </stages>

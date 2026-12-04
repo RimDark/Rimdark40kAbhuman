@@ -26,7 +26,7 @@
       </points>
     </selectionWeightPerPointsCurve>
     <letterLabelEnemy>Siege</letterLabelEnemy>
-    <arrivalTextEnemy>It looks like they want to erect a herdstone and trample.</arrivalTextEnemy>
+    <arrivalTextEnemy>It looks like they want to erect a herdstone and trample you.</arrivalTextEnemy>
     <letterLabelFriendly>Friendlies</letterLabelFriendly>
     <arrivalTextFriendly>It looks like they want to erect a herdstone to help you.</arrivalTextFriendly>
     <layerWhitelist>

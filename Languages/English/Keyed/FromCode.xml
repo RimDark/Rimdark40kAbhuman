@@ -4,10 +4,9 @@
     <BEWH.Abhuman.ModSettings.ModName>RimDark 40k - Abhumans - {0}</BEWH.Abhuman.ModSettings.ModName>
 
     <!-- Beastman -->
-    <BEWH.Abhuman.Beastman.HerdstonePresent>A Herdstone is present on the map.</BEWH.Abhuman.Beastman.HerdstonePresent>
+    <BEWH.Abhuman.Beastman.HerdstonePresent>A herdstone is present on the map.</BEWH.Abhuman.Beastman.HerdstonePresent>
     <BEWH.Abhuman.Beastman.GestateMinotaur>Create Minotaur</BEWH.Abhuman.Beastman.GestateMinotaur>
 
-    <BEWH.Abhuman.Beastman.HerdstoneInUse>{0} is currently conducting a ritual here.</BEWH.Abhuman.Beastman.HerdstoneInUse>
     <BEWH.Abhuman.Beastman.HerdstoneNotStarted>Ritual not started.</BEWH.Abhuman.Beastman.HerdstoneNotStarted>
     <BEWH.Abhuman.Beastman.HerdstoneNoAffinityGene>Does not have the Herdstone Affinity gene.</BEWH.Abhuman.Beastman.HerdstoneNoAffinityGene>
     <BEWH.Abhuman.Beastman.HerdstoneTimeUntillBirth>Ritual time remaining</BEWH.Abhuman.Beastman.HerdstoneTimeUntillBirth>
@@ -17,7 +16,7 @@
     <BEWH.Abhuman.Beastman.HerdstoneCooldown>Time until ritual can be performed</BEWH.Abhuman.Beastman.HerdstoneCooldown>
 
     <BEWH.Abhuman.Beastman.SpawnedMinotaurLetter>Herdstone Born!</BEWH.Abhuman.Beastman.SpawnedMinotaurLetter>
-    <BEWH.Abhuman.Beastman.SpawnedMinotaurMessage>Through lengthy occult practice {0} has emerge from beyond the veil.</BEWH.Abhuman.Beastman.SpawnedMinotaurMessage>
+    <BEWH.Abhuman.Beastman.SpawnedMinotaurMessage>Through lengthy occult practice, {0} has emerged from beyond the veil.</BEWH.Abhuman.Beastman.SpawnedMinotaurMessage>
 
     <!-- Raid herdstone -->
     <BEWH.Abhuman.Beastman.HerdstoneWave>Herd wave {0}: {1} / {2} cp gathered</BEWH.Abhuman.Beastman.HerdstoneWave>
@@ -53,7 +52,7 @@
 
     <!-- Placement Limit -->
     <BEWH.Abhuman.PlacementLimit.RequiresBeastman>Can only be placed while a colonist with the 'Herdstone Affinity' gene is present on the map.</BEWH.Abhuman.PlacementLimit.RequiresBeastman>
-    <BEWH.Abhuman.PlacementLimit.RequiresHerdstone>Requires a player-built Herdstone to be present on the map.</BEWH.Abhuman.PlacementLimit.RequiresHerdstone>
+    <BEWH.Abhuman.PlacementLimit.RequiresHerdstone>Requires a player-built herdstone to be present on the map.</BEWH.Abhuman.PlacementLimit.RequiresHerdstone>
     <BEWH.Abhuman.PlacementLimit.HerdstoneConduitNone>Herdstone markers need at least {0} colonists with the 'Herdstone Affinity' gene on this map. Currently: {1}.</BEWH.Abhuman.PlacementLimit.HerdstoneConduitNone>
     <BEWH.Abhuman.PlacementLimit.HerdstoneConduitLimit>Marker limit reached ({0}/{1}). {2} colonists with the 'Herdstone Affinity' gene are on this map; {3} are needed for another marker.</BEWH.Abhuman.PlacementLimit.HerdstoneConduitLimit>
     <BEWH.Abhuman.PlacementLimit.HerdstoneConduitMax>Maximum of {0} herdstone markers reached.</BEWH.Abhuman.PlacementLimit.HerdstoneConduitMax>
@@ -67,7 +66,7 @@
     <BEWH.Abhuman.Reactor.InspectDormant>Reactor dormant.</BEWH.Abhuman.Reactor.InspectDormant>
     <BEWH.Abhuman.Reactor.InspectUnstable>Containment failing.</BEWH.Abhuman.Reactor.InspectUnstable>
     <BEWH.Abhuman.Reactor.DetonationLetterLabel>Grav-engine detonation</BEWH.Abhuman.Reactor.DetonationLetterLabel>
-    <BEWH.Abhuman.Reactor.DetonationLetterText>The wounded grav-engine has torn itself apart. Everything short of the most resilient construction within the blast has been levelled.</BEWH.Abhuman.Reactor.DetonationLetterText>
+    <BEWH.Abhuman.Reactor.DetonationLetterText>The wounded grav-engine has torn itself apart. Everything short of the most resilient construction within the blast has been leveled.</BEWH.Abhuman.Reactor.DetonationLetterText>
     <BEWH.Abhuman.Reactor.SalvagersLetterLabel>Salvagers inbound</BEWH.Abhuman.Reactor.SalvagersLetterLabel>
     <BEWH.Abhuman.Reactor.SalvagersLetterText>The gravship's death throes have not gone unnoticed. A band from {0} is closing on the wreck, and they are here for whatever they can strip out of it before it goes up.</BEWH.Abhuman.Reactor.SalvagersLetterText>
     <BEWH.Abhuman.Reactor.TurretMachineSpiritRefuses>The wreck's machine spirit will not relinquish its guns.</BEWH.Abhuman.Reactor.TurretMachineSpiritRefuses>

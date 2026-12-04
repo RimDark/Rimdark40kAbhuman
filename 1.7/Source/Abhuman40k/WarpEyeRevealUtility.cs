@@ -12,17 +12,36 @@ public static class WarpEyeRevealUtility
 {
     private const int RefreshIntervalTicks = 30;
 
-    private static readonly List<GeneDef> revealerGenes = new List<GeneDef>();
-    private static readonly Dictionary<Map, List<Pawn>> seersByMap = new Dictionary<Map, List<Pawn>>();
+    private readonly struct Seer
+    {
+        public readonly Pawn pawn;
+        public readonly DefModExtension_RevealsInvisible modExtension;
+        public readonly float radius;
+
+        public Seer(Pawn pawn, DefModExtension_RevealsInvisible modExtension, float radius)
+        {
+            this.pawn = pawn;
+            this.modExtension = modExtension;
+            this.radius = radius;
+        }
+    }
+
+    private static readonly List<(GeneDef geneDef, DefModExtension_RevealsInvisible modExtension)> revealerGenes = new();
+
+    //Both caches live for one RefreshIntervalTicks bucket. Seer lists are built per map on first use.
+    private static readonly Dictionary<Map, List<Seer>> seersByMap = new Dictionary<Map, List<Seer>>();
+    private static readonly Dictionary<Pawn, bool> resultByTarget = new Dictionary<Pawn, bool>();
+    private static readonly Stack<List<Seer>> seerListPool = new Stack<List<Seer>>();
     private static int cachedBucket = -1;
 
     static WarpEyeRevealUtility()
     {
         foreach (var geneDef in DefDatabase<GeneDef>.AllDefsListForReading)
         {
-            if (geneDef.HasModExtension<DefModExtension_RevealsInvisible>())
+            var modExtension = geneDef.GetModExtension<DefModExtension_RevealsInvisible>();
+            if (modExtension != null)
             {
-                revealerGenes.Add(geneDef);
+                revealerGenes.Add((geneDef, modExtension));
             }
         }
     }
@@ -30,7 +49,7 @@ public static class WarpEyeRevealUtility
     public static void ResetCache()
     {
         cachedBucket = -1;
-        seersByMap.Clear();
+        ClearCaches();
     }
 
     public static bool IsRevealed(Pawn target)
@@ -51,43 +70,54 @@ public static class WarpEyeRevealUtility
         if (bucket != cachedBucket)
         {
             cachedBucket = bucket;
-            RebuildSeers();
+            ClearCaches();
         }
 
+        if (resultByTarget.TryGetValue(target, out var cached))
+        {
+            return cached;
+        }
+
+        var result = ComputeRevealed(target, map);
+        resultByTarget[target] = result;
+        return result;
+    }
+
+    private static bool ComputeRevealed(Pawn target, Map map)
+    {
         if (!seersByMap.TryGetValue(map, out var seers))
         {
-            return false;
+            seers = BuildSeers(map);
+            seersByMap[map] = seers;
         }
 
         var targetPosition = target.Position;
-        foreach (var seer in seers)
+        for (var i = 0; i < seers.Count; i++)
         {
+            var seer = seers[i];
+            var pawn = seer.pawn;
+
             //The seer list is up to RefreshIntervalTicks stale, so it can hold pawns that have
             //since despawned or moved to another map.
-            if (seer == target || !seer.Spawned || seer.Map != map)
-            {
-                continue;
-            }
-
-            var modExtension = ActiveModExtensionFor(seer);
-            if (modExtension == null)
+            if (pawn == target || !pawn.Spawned || pawn.Map != map)
             {
                 continue;
             }
 
             //Faction level check on purpose. Thing.HostileTo runs through IsPsychologicallyInvisible,
             //which comes straight back into the patch that called us and blows the stack.
-            if (modExtension.hostileOnly && !target.Faction.HostileTo(seer.Faction))
+            if (seer.modExtension.hostileOnly && !target.Faction.HostileTo(pawn.Faction))
             {
                 continue;
             }
 
-            if (!targetPosition.InHorDistOf(seer.Position, RadiusFor(seer, modExtension)))
+            var seerPosition = pawn.Position;
+            if (!targetPosition.InHorDistOf(seerPosition, seer.radius))
             {
                 continue;
             }
 
-            if (modExtension.requiresLineOfSight && !GenSight.LineOfSight(seer.Position, targetPosition, map, true))
+            if (seer.modExtension.requiresLineOfSight && !GenSight.LineOfSight(seerPosition, targetPosition, map, true))
             {
                 continue;
             }
@@ -96,6 +126,36 @@ public static class WarpEyeRevealUtility
         }
 
         return false;
+    }
+
+    private static void ClearCaches()
+    {
+        foreach (var seers in seersByMap.Values)
+        {
+            seers.Clear();
+            seerListPool.Push(seers);
+        }
+
+        seersByMap.Clear();
+        resultByTarget.Clear();
+    }
+
+    private static List<Seer> BuildSeers(Map map)
+    {
+        var seers = seerListPool.Count > 0 ? seerListPool.Pop() : new List<Seer>();
+
+        var pawns = map.mapPawns.AllPawnsSpawned;
+        for (var i = 0; i < pawns.Count; i++)
+        {
+            var pawn = pawns[i];
+            var modExtension = ActiveModExtensionFor(pawn);
+            if (modExtension != null)
+            {
+                seers.Add(new Seer(pawn, modExtension, RadiusFor(pawn, modExtension)));
+            }
+        }
+
+        return seers;
     }
 
     private static float RadiusFor(Pawn seer, DefModExtension_RevealsInvisible modExtension)
@@ -111,19 +171,18 @@ public static class WarpEyeRevealUtility
 
     private static DefModExtension_RevealsInvisible ActiveModExtensionFor(Pawn seer)
     {
-        if (seer.genes == null || !seer.Spawned || seer.Dead || seer.Downed || !seer.Awake())
+        if (seer.genes == null || seer.Dead || seer.Downed || !seer.Awake())
         {
             return null;
         }
 
-        foreach (var geneDef in revealerGenes)
+        foreach (var (geneDef, modExtension) in revealerGenes)
         {
             if (!seer.genes.HasActiveGene(geneDef))
             {
                 continue;
             }
 
-            var modExtension = geneDef.GetModExtension<DefModExtension_RevealsInvisible>();
             if (BlockedByApparel(seer, modExtension.blockedIfCovered))
             {
                 continue;
@@ -166,36 +225,5 @@ public static class WarpEyeRevealUtility
         }
 
         return false;
-    }
-
-    private static void RebuildSeers()
-    {
-        seersByMap.Clear();
-
-        var maps = Find.Maps;
-        if (maps == null)
-        {
-            return;
-        }
-
-        foreach (var map in maps)
-        {
-            List<Pawn> seers = null;
-            foreach (var pawn in map.mapPawns.AllPawnsSpawned)
-            {
-                if (ActiveModExtensionFor(pawn) == null)
-                {
-                    continue;
-                }
-
-                seers ??= new List<Pawn>();
-                seers.Add(pawn);
-            }
-
-            if (seers != null)
-            {
-                seersByMap[map] = seers;
-            }
-        }
     }
 }

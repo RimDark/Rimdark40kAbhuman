@@ -4,7 +4,7 @@
     <XenotypeDef>
         <defName>BEWH_Navigator</defName>
         <label>navigator</label>
-        <description>Navigators (Homo navigo) is a very particular form of Imperially-sanctioned Human mutant. All Navigators possess a third eye, commonly called the "Warp Eye," on their foreheads which gives them the unique ability to see into the Empyrean without losing their sanity.</description>
+        <description>Navigators (Homo navigo) are a very particular form of Imperially-sanctioned human mutant. All Navigators possess a third eye, commonly called the "Warp Eye," on their foreheads which gives them the unique ability to see into the Empyrean without losing their sanity.</description>
         <iconPath>UI/Xenotypes/BEWH_Navigator_icon</iconPath>
         <inheritable>true</inheritable>
         <canGenerateAsCombatant>false</canGenerateAsCombatant>

@@ -5,7 +5,7 @@
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_RatlingNimblePhysique</defName>
         <label>nimble physique</label>
-        <description>Carriers of this gene are short in stature and have a compact build. Their size makes them harder to spot and more difficult to hit in close combat. They are also generaly more agile than the average person. However, all this makes them more vulnerable if they are hit.</description>
+        <description>Carriers of this gene are short in stature and have a compact build. Their size makes them harder to spot and more difficult to hit in close combat. They are also generally more agile than the average person. However, all this makes them more vulnerable if they are hit.</description>
         <iconPath>UI/Genes/Ratling/BEWH_NimblePhysique</iconPath>
         <biostatCpx>3</biostatCpx>
         <biostatMet>-1</biostatMet>
@@ -39,7 +39,7 @@
             <VEF_BodySize_Offset>-0.35</VEF_BodySize_Offset>
         </statOffsets>
         <customEffectDescriptions>
-            <li>Decreased Size</li>
+            <li>Decreased size</li>
         </customEffectDescriptions>
         <exclusionTags>
             <li>Physique</li>
@@ -104,7 +104,7 @@
         </aptitudes>
         <customEffectDescriptions>
             <li>Double mood buff from parties, weddings and concerts</li>
-            <li>Mood bonus or penalty depending on amount of pawns in colony</li>
+            <li>Mood bonus or penalty depending on number of pawns in colony</li>
         </customEffectDescriptions>
         <modExtensions>
             <li Class="Abhuman40k.DefModExtension_Gregarious">
@@ -120,7 +120,7 @@
     <!-- Ratling: Keen Eyed -->
     <GeneDef ParentName="BEWH_AbhumanGenesOverallParent">
         <defName>BEWH_RatlingKeenEyed</defName>
-        <label>keen eyed</label>
+        <label>keen-eyed</label>
         <description>Carriers of this gene are natural-born snipers. They are highly skilled with long-range weapons, and their keen eyesight allows them to hit targets that an ordinary person wouldn't even attempt.</description>
         <iconPath>UI/Genes/Ratling/BEWH_Keen-eyed</iconPath>
         <biostatCpx>1</biostatCpx>
@@ -162,7 +162,7 @@
             <ButcheryMechanoidEfficiency>0.20</ButcheryMechanoidEfficiency>
         </statOffsets>
         <customEffectDescriptions>
-            <li>Don't mind tainted apparel</li>
+            <li>Doesn't mind tainted apparel</li>
         </customEffectDescriptions>
     </GeneDef>
 

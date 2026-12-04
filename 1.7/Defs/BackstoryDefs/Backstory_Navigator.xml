@@ -47,7 +47,7 @@
     <defName>BEWH_NavigatorChildHouseWard</defName>
     <title>house ward</title>
     <titleShort>ward</titleShort>
-    <description>[PAWN_nameDef] was handed to a rival house as a living seal on a pact, and raised in their halls as an honoured hostage. [PAWN_pronoun] learned which smiles meant a knife long before [PAWN_pronoun] learned the warp tides.</description>
+    <description>[PAWN_nameDef] was handed to a rival house as a living seal on a pact, and raised in their halls as an honored hostage. [PAWN_pronoun] learned which smiles meant a knife long before [PAWN_pronoun] learned the warp tides.</description>
     <slot>Childhood</slot>
     <requiresSpawnCategory>true</requiresSpawnCategory>
     <spawnCategories>

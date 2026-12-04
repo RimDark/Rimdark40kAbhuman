@@ -47,7 +47,7 @@
   <AbilityDef>
     <defName>BEWH_NavigatorHeldInGaze</defName>
     <label>held in my gaze</label>
-    <description>The Navigator's gaze immobilizes the target, preventing it from moving or attacking for as long as the Navigator maintains their hold on it. This drains the Navigator's mental energy, and larger targets are more difficult to hold. If the Navigator holds on for too long, they risk losing passing out from exhaustion.</description>
+    <description>The Navigator's gaze immobilizes the target, preventing it from moving or attacking for as long as the Navigator maintains their hold on it. This drains the Navigator's mental energy, and larger targets are more difficult to hold. If the Navigator holds on for too long, they risk passing out from exhaustion.</description>
     <iconPath>UI/Abilities/BEWH_Ability_NavigatorHeldInMyGaze</iconPath>
     <cooldownTicksRange>6000</cooldownTicksRange>
     <waitForJobEnd>true</waitForJobEnd>
@@ -93,7 +93,7 @@
   <VEF.Abilities.AbilityDef>
     <defName>BEWH_NavigatorWarpTravel</defName>
     <label>course untraveled</label>
-    <description>The Navigator can step outside the normal flow of time and choose an alternative future in which they occupy a different position in a physical world. Depending on their ability, they can bring several colonists with them. However, the distance they can travel is limited and the process is unpredictable, taking wildly varying amounts of time.</description>
+    <description>The Navigator can step outside the normal flow of time and choose an alternative future in which they occupy a different position in the physical world. Depending on their ability, they can bring several colonists with them. However, the distance they can travel is limited and the process is unpredictable, taking wildly varying amounts of time.</description>
     <iconPath>UI/Abilities/BEWH_Ability_NavigatorCourseUntraveled</iconPath>
     <abilityClass>Abhuman40k.Ability_WarpEyeWarpTravel</abilityClass>
     <cooldownTime>60000</cooldownTime>
@@ -113,7 +113,7 @@
   <AbilityDef>
     <defName>BEWH_NavigatorAssignBodyguard</defName>
     <label>assign bodyguard</label>
-    <description>The Navigator designates a colonist as their bodyguard protector, a practice that is typical of House Belisarius. The chosen pawn gains increased movement speed and combat prowess, as well as reduced incoming damage.</description> <!-- Removed the reference to “wolfblade” here because that term applies exclusively to Astartes, whereas this ability can be applied to any colonist now. Same for the hediff applied. ~Cheese -->
+    <description>The Navigator designates a colonist as their bodyguard, a practice that is typical of House Belisarius. The chosen pawn gains increased movement speed and combat prowess, as well as reduced incoming damage.</description> <!-- Removed the reference to “wolfblade” here because that term applies exclusively to Astartes, whereas this ability can be applied to any colonist now. Same for the hediff applied. ~Cheese -->
     <iconPath>UI/Abilities/BEWH_Ability_NavigatorBodyguard</iconPath>
     <cooldownTicksRange>1</cooldownTicksRange>
     <jobDef>CastAbilityOnThingMelee</jobDef>

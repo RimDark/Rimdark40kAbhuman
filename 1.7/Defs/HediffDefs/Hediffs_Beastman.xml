@@ -5,7 +5,7 @@
         <defName>BEWH_BeastmanHerdstoneAuraBuff</defName>
         <label>power of the herdstone</label>
         <hediffClass>Abhuman40k.HediffHerdstoneSeverity</hediffClass>
-        <description>The stonework's chanting reaches this far. Flesh knits faster than it should, wounds close over, and pain arrives late.\n\nThe herd's strength is fixed. Every conduit raised spreads that same strength over more ground, so the earth around an undivided stone is the hardest ground of all.</description>
+        <description>The herdstone's power reaches this far. Flesh knits faster than it should, wounds close over, and pain arrives late.\n\nThe herd's strength is fixed. Every marker raised spreads that same strength over more ground, so the earth around an undivided stone is the hardest ground of all.</description>
         <scenarioCanAdd>false</scenarioCanAdd>
         <everCurableByItem>false</everCurableByItem>
         <isBad>false</isBad>

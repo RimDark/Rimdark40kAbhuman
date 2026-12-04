@@ -3,7 +3,7 @@
 
     <IncidentDef ParentName="GiveQuestBase">
         <defName>BEWH_NavigatorDowned</defName>
-        <label>Downed Gravship</label>
+        <label>downed gravship</label>
         <questScriptDef>BEWH_NavigatorDowned</questScriptDef>
         <baseChance>0</baseChance> <!-- given by a special storyteller comp -->
     </IncidentDef>
@@ -22,7 +22,7 @@
         </questNameRules>
         <questDescriptionRules>
             <rulesStrings>
-                <li>questDescription(askerIsNull==true)->Long-range augurs have picked up a faint Mechanicus-pattern distress beacon. A gravship has come down hard and thermal signatures suggest imminent reactor failures and impossibly, a life sign sealed inside what looks like a Navigator's Sanctum.</li>
+                <li>questDescription(askerIsNull==true)->Long-range augurs have picked up a faint Mechanicus-pattern distress beacon. A gravship has come down hard and thermal signatures suggest imminent reactor failure and, impossibly, a life sign sealed inside what looks like a Navigator's Sanctum.</li>
             </rulesStrings>
         </questDescriptionRules>
         <root Class="QuestNode_Sequence">
@@ -93,7 +93,7 @@
                         <nodes>
                             <li Class="QuestNode_Letter">
                                 <label TKey="LetterLabelQuestExpired">Quest expired: [resolvedQuestName]</label>
-                                <text TKey="LetterTextQuestExpired">Distress signal have been lost, and report of a major explosion have been recieved, it is safe to say [refugee_nameDef] can no longer be rescued.</text>
+                                <text TKey="LetterTextQuestExpired">The distress signal has been lost and a major explosion has been reported. It is safe to say [refugee_nameDef] can no longer be rescued.</text>
                             </li>
                             <li Class="QuestNode_End">
                                 <outcome>Fail</outcome>
