@@ -38,14 +38,16 @@ public class GenStep_DownedNavigator : GenStep_Scatterer
         pawn.genes?.SetXenotype(Abhuman40kDefOf.BEWH_Navigator);
         HealthUtility.DamageUntilDowned(pawn, allowBleedingWounds: false);
         HealthUtility.DamageLegsUntilIncapableOfMoving(pawn, allowBleedingWounds: false);
-        var casket = map.listerBuildings.AllBuildingsNonColonistOfDef(ThingDefOf.DeathrestCasket).FirstOrDefault();
+        // The navigator's casket is the only one in the layout that faces west.
+        var casket = map.listerBuildings.AllBuildingsNonColonistOfDef(Abhuman40kDefOf.CryptosleepCasket)
+            .FirstOrDefault(building => building.Rotation == Rot4.West);
         if (casket != null)
         {
-            loc = casket.Position;
+            loc = casket.InteractionCell.Standable(map) ? casket.InteractionCell : casket.Position;
         }
         else
         {
-            Log.Warning("[RimDark Abhumans] No deathrest casket in the downed gravship layout; the navigator was scattered instead.");
+            Log.Warning("[RimDark Abhumans] No west-facing cryptosleep casket in the downed gravship layout; the navigator was scattered instead.");
         }
         GenSpawn.Spawn(pawn, loc, map);
         pawn.mindState.WillJoinColonyIfRescued = true;
@@ -58,7 +60,7 @@ public class GenStep_DownedNavigator : GenStep_Scatterer
         SpawnTurrets(map, rescueComp);
         DisarmTurrets(map, rescueComp);
         DrainPodLaunchers(map);
-        BatterHull(map, RegisterShipSystems(map, rescueComp));
+        BatterHull(map, RegisterShipSystems(map, rescueComp), rescueComp);
     }
 
     /// <summary>
@@ -91,7 +93,7 @@ public class GenStep_DownedNavigator : GenStep_Scatterer
     /// <summary>
     /// Leaves the wreck's walls at reduced hit points so explosions inside it breach the hull.
     /// </summary>
-    private static void BatterHull(Map map, List<Thing> shipParts)
+    private static void BatterHull(Map map, List<Thing> shipParts, MapComponent_NavigatorRescue rescueComp)
     {
         if (shipParts.Count == 0)
         {
@@ -120,6 +122,7 @@ public class GenStep_DownedNavigator : GenStep_Scatterer
             }
 
             building.HitPoints = Math.Max(1, (int)MathF.Round(building.MaxHitPoints * HullHitPointsRange.RandomInRange));
+            rescueComp?.RegisterHullWall(building);
         }
     }
 

@@ -14,6 +14,7 @@ public class CompProperties_CriticalReactor : CompProperties
     public IntRange ticksToExplode = new(15000, 20000);
 
     public GraphicData unstableGraphicData;
+    public EffecterDef destabilizeEffecter;
 
     public List<ReactorGlowStop> glowStops = new();
     public int glowUpdateInterval = 60;

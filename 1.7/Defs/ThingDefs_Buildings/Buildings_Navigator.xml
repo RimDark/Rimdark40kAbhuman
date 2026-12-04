@@ -42,6 +42,7 @@
     <comps>
       <li Class="Abhuman40k.CompProperties_CriticalReactor">
         <ticksToExplode>10000</ticksToExplode>
+        <destabilizeEffecter>BEWH_NavigatorReactorDestabilize</destabilizeEffecter>
 
         <unstableGraphicData>
           <texPath>Things/Building/BEWH_NavigatorGravcore_Unstable</texPath>
@@ -89,5 +90,42 @@
       </li>
     </comps>
   </ThingDef>
+
+  <EffecterDef>
+    <defName>BEWH_NavigatorReactorDestabilize</defName>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Explosion_Thump</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>ExplosionFlash</fleckDef>
+        <burstCount>1~1</burstCount>
+        <scale>5.0~5.0</scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>Smoke</fleckDef>
+        <positionRadius>1.2</positionRadius>
+        <burstCount>5~7</burstCount>
+        <speed>0.3~0.8</speed>
+        <scale>1.5~2.5</scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>MicroSparksFast</fleckDef>
+        <positionRadius>1.0</positionRadius>
+        <burstCount>8~12</burstCount>
+        <speed>1.5~3.5</speed>
+        <scale>1.0~1.6</scale>
+        <angle>0~360</angle>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
 
 </Defs>

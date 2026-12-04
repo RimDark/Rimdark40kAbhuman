@@ -56,6 +56,7 @@ public class Building_CriticalReactor : Building
         {
             Map.GetComponent<MapComponent_NavigatorRescue>()?.Notify_ReactorDestabilized();
             DirtyMapMesh(Map);
+            Reactor?.Props.destabilizeEffecter?.Spawn(this, Map).Cleanup();
             Messages.Message("BEWH.Abhuman.Reactor.Destabilized".Translate(), this, MessageTypeDefOf.ThreatBig,
                 historical: false);
         }
@@ -81,6 +82,18 @@ public class Building_CriticalReactor : Building
         foreach (var reactor in ReactorsOn(map))
         {
             reactor.NotifyDestabilized();
+        }
+    }
+
+    // Skips the countdown: the same blast as when the timer runs out.
+    public static void DetonateAllOnMap(Map map)
+    {
+        foreach (var reactor in ReactorsOn(map))
+        {
+            if (!reactor.Destroyed)
+            {
+                reactor.Destroy(DestroyMode.KillFinalize);
+            }
         }
     }
 

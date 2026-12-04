@@ -66,6 +66,7 @@ public static class Abhuman40kDefOf
     public static ThingDef PollutionPump;
     public static ThingDef SchoolDesk;
     public static ThingDef PodLauncher;
+    public static ThingDef CryptosleepCasket;
     
     //XenotypeDef
     public static XenotypeDef BEWH_Navigator;

@@ -20,6 +20,11 @@ public class MapComponent_NavigatorRescue : MapComponent
     private readonly HashSet<Thing> excusedSystems = new();
     private bool meltdownStarted;
     private bool lastSeenOnThisMap = true;
+    private List<Thing> hullWalls = new();
+    private HashSet<Thing> hullWallSet = new();
+    private bool hullBreachPending;
+    private bool hullTripped;
+    private bool introShown;
 
     public MapComponent_NavigatorRescue(Map map) : base(map)
     {
@@ -58,6 +63,23 @@ public class MapComponent_NavigatorRescue : MapComponent
         }
     }
 
+    public void RegisterHullWall(Thing wall)
+    {
+        if (wall != null && hullWallSet.Add(wall))
+        {
+            hullWalls.Add(wall);
+        }
+    }
+
+    // Any harm to the hull before the navigator is picked up blows the reactor on the next tick.
+    public void Notify_HullWallDamaged(Thing wall)
+    {
+        if (!triggered && !hullTripped && hullWallSet.Contains(wall))
+        {
+            hullBreachPending = true;
+        }
+    }
+
     /// <summary>
     /// Called by the reactor whenever it starts its countdown, whatever set it off.
     /// </summary>
@@ -85,9 +107,29 @@ public class MapComponent_NavigatorRescue : MapComponent
     {
         base.MapComponentTick();
 
+        if (hullBreachPending)
+        {
+            BreachHull();
+        }
+
         if (Find.TickManager.TicksGame % PollIntervalTicks != 0)
         {
             return;
+        }
+
+        if (!introShown && navigator != null)
+        {
+            introShown = true;
+            if (!triggered && !meltdownStarted && !hullTripped)
+            {
+                Popup("BEWH.Abhuman.NavigatorRescue.IntroLetterLabel", "BEWH.Abhuman.NavigatorRescue.IntroLetterText",
+                    LetterDefOf.NeutralEvent, navigator);
+            }
+        }
+
+        if (!triggered && !hullTripped && HullWallMissing())
+        {
+            BreachHull();
         }
 
         if (turretsAwake)
@@ -125,6 +167,8 @@ public class MapComponent_NavigatorRescue : MapComponent
             triggered = true;
             Building_CriticalReactor.DestabilizeAllOnMap(map);
             WakeTurrets();
+            Popup("BEWH.Abhuman.NavigatorRescue.PickedUpLetterLabel", "BEWH.Abhuman.NavigatorRescue.PickedUpLetterText",
+                LetterDefOf.ThreatBig, navigator);
             SendSalvagers();
         }
 
@@ -188,6 +232,46 @@ public class MapComponent_NavigatorRescue : MapComponent
         }
 
         return false;
+    }
+
+    // Covers walls removed without damage, e.g. claimed and deconstructed.
+    private bool HullWallMissing()
+    {
+        for (var i = 0; i < hullWalls.Count; i++)
+        {
+            if (!hullWalls[i].Spawned)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void BreachHull()
+    {
+        hullBreachPending = false;
+        if (triggered || hullTripped)
+        {
+            return;
+        }
+
+        hullTripped = true;
+        if (Building_CriticalReactor.ReactorsOn(map).Count == 0)
+        {
+            return;
+        }
+
+        Messages.Message("BEWH.Abhuman.Reactor.HullBreached".Translate(), MessageTypeDefOf.ThreatBig, historical: false);
+        Building_CriticalReactor.DetonateAllOnMap(map);
+    }
+
+    // Sends a letter and opens it straight away.
+    private static void Popup(string labelKey, string textKey, LetterDef def, LookTargets targets)
+    {
+        var letter = LetterMaker.MakeLetter(labelKey.Translate(), textKey.Translate(), def, targets);
+        Find.LetterStack.ReceiveLetter(letter);
+        letter.OpenLetter();
     }
 
     /// <summary>
@@ -387,6 +471,10 @@ public class MapComponent_NavigatorRescue : MapComponent
         Scribe_Collections.Look(ref shipSystems, "shipSystems", LookMode.Reference);
         Scribe_Values.Look(ref meltdownStarted, "meltdownStarted");
         Scribe_Values.Look(ref lastSeenOnThisMap, "lastSeenOnThisMap", true);
+        Scribe_Collections.Look(ref hullWalls, "hullWalls", LookMode.Reference);
+        Scribe_Values.Look(ref hullBreachPending, "hullBreachPending");
+        Scribe_Values.Look(ref hullTripped, "hullTripped");
+        Scribe_Values.Look(ref introShown, "introShown");
 
         if (Scribe.mode == LoadSaveMode.PostLoadInit)
         {
@@ -394,6 +482,9 @@ public class MapComponent_NavigatorRescue : MapComponent
             shipTurrets.RemoveAll(turret => turret == null);
             shipSystems ??= new List<Thing>();
             shipSystems.RemoveAll(system => system == null);
+            hullWalls ??= new List<Thing>();
+            hullWalls.RemoveAll(wall => wall == null);
+            hullWallSet = new HashSet<Thing>(hullWalls);
         }
     }
 }
