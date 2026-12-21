@@ -3,7 +3,7 @@
 
     <IncidentDef ParentName="GiveQuestBase">
         <defName>BEWH_NavigatorDowned</defName>
-        <label>downed gravship</label>
+        <label>downed Rogue Trader ship</label>
         <questScriptDef>BEWH_NavigatorDowned</questScriptDef>
         <baseChance>0</baseChance> <!-- given by a special storyteller comp -->
     </IncidentDef>
@@ -17,12 +17,12 @@
         <autoAccept>true</autoAccept>
         <questNameRules>
             <rulesStrings>
-                <li>questName->Downed Gravship</li>
+                <li>questName->Downed Rogue Trader ship</li>
             </rulesStrings>
         </questNameRules>
         <questDescriptionRules>
             <rulesStrings>
-                <li>questDescription(askerIsNull==true)->Long-range augurs have picked up a faint Mechanicus-pattern distress beacon. A gravship has come down hard and thermal signatures suggest imminent reactor failure and, impossibly, a life sign sealed inside what looks like a Navigator's Sanctum.</li>
+                <li>questDescription(askerIsNull==true)->Long-range augurs have picked up a faint Mechanicus-pattern distress beacon. A Rogue Trader vessel has come down hard, and thermal signatures suggest imminent reactor failure and, impossibly, a life sign sealed inside what looks like a Navigator's Sanctum.</li>
             </rulesStrings>
         </questDescriptionRules>
         <root Class="QuestNode_Sequence">
@@ -166,8 +166,8 @@
     <!-- Spawn Gravship -->
     <SitePartDef>
         <defName>BEWH_NavigatorDownedGravship</defName>
-        <label>navigator gravship</label>
-        <description>A navigator gravship.</description>
+        <label>navigator ship</label>
+        <description>A navigator ship.</description>
         <siteTexture>World/WorldObjects/Sites/GenericSite</siteTexture>
         <expandingIconTexture>World/WorldObjects/Expanding/Sites/DownedRefugee</expandingIconTexture>
         <handlesWorldObjectTimeoutInspectString>true</handlesWorldObjectTimeoutInspectString>
