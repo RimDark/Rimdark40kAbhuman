@@ -14,7 +14,7 @@ public class Abhuman40kMod : Mod
         harmony = new Harmony("Abhuman40k.Mod");
         CurrentVersion = content.ModMetaData.ModVersion;
         
-        harmony.PatchAll();
+        harmony.PatchAll(typeof(Abhuman40kMod).Assembly);
     }
     
     public override string SettingsCategory()
