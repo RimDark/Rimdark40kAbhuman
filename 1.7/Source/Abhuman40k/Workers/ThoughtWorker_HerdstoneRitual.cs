@@ -10,7 +10,8 @@ public class ThoughtWorker_HerdstoneRitual : ThoughtWorker
     {
         var thing = p?.Map?.listerThings?.ThingsOfDef(Abhuman40kDefOf.BEWH_HerdstonePlayer)?.FirstOrDefault();
         
-        if (thing is not Building_Herdstone)
+        // Only while a ritual is under way
+        if (thing is not Building_Herdstone { canBeWorked: true })
         {
             return false;
         }

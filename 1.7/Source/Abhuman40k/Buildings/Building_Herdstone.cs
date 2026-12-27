@@ -11,31 +11,31 @@ public class Building_Herdstone : Building
 {
     public bool canBeWorked = false;
     
-    private const int AffinityRecacheIntervalTicks = 250;
+    private const int MinotaurRecacheIntervalTicks = 250;
 
     private int totalTime = 0;
 
     [Unsaved(false)]
-    private int cachedAffinityPawns;
+    private int cachedMinotaurs;
 
     [Unsaved(false)]
-    private int lastAffinityRecacheTick = -1;
+    private int lastMinotaurRecacheTick = -1;
 
-    private float TotalTimeAdjusted => (int)(totalTime * (1f + (0.2f * AffinityPawnCount)));
+    private float TotalTimeAdjusted => (int)(totalTime * (1f + (0.2f * MinotaurCount)));
 
-    /// <summary>Free colonists carrying the adrenal surge node, recounted a few times a minute.</summary>
-    private int AffinityPawnCount
+    // Each minotaur already in the colony makes the next ritual 20% longer
+    private int MinotaurCount
     {
         get
         {
             var ticksGame = Find.TickManager?.TicksGame ?? 0;
-            if (lastAffinityRecacheTick >= 0 && ticksGame - lastAffinityRecacheTick < AffinityRecacheIntervalTicks)
+            if (lastMinotaurRecacheTick >= 0 && ticksGame - lastMinotaurRecacheTick < MinotaurRecacheIntervalTicks)
             {
-                return cachedAffinityPawns;
+                return cachedMinotaurs;
             }
 
-            lastAffinityRecacheTick = ticksGame;
-            cachedAffinityPawns = 0;
+            lastMinotaurRecacheTick = ticksGame;
+            cachedMinotaurs = 0;
 
             var map = Map;
             if (map == null)
@@ -47,11 +47,11 @@ public class Building_Herdstone : Building
             {
                 if (colonist.genes != null && colonist.genes.HasActiveGene(Abhuman40kDefOf.BEWH_MinotaurAdrenalSurgeNode))
                 {
-                    cachedAffinityPawns++;
+                    cachedMinotaurs++;
                 }
             }
 
-            return cachedAffinityPawns;
+            return cachedMinotaurs;
         }
     }
     private float progressInt = 0;

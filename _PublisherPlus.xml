@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <Excluded>
+    <exclude>.git</exclude>
+    <exclude>.github</exclude>
+    <exclude>.gitignore</exclude>
+    <exclude>1.7\Source</exclude>
+    <exclude>CLAUDE.md</exclude>
+    <exclude>.claude</exclude>
+  </Excluded>
+</Configuration>
