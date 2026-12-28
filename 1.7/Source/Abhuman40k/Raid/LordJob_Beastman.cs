@@ -47,6 +47,18 @@ public class LordJob_Beastman : LordJob
 		transition2.AddPreAction(new TransitionAction_Message("BEWH.Abhuman.Beastman.HerdstoneShamansBroken".Translate(faction.def.pawnsPlural, faction), MessageTypeDefOf.ThreatBig));
 		transition2.AddPostAction(new TransitionAction_WakeAll());
 		stateGraph.AddTransition(transition2);
+		// Same as vanilla sieges: pack up and leave if the faction stops being hostile.
+		var exitToil = new LordToil_ExitMap(LocomotionUrgency.Jog, canDig: false, interruptCurrentJob: true)
+		{
+			useAvoidGrid = true
+		};
+		stateGraph.AddToil(exitToil);
+		var transition3 = new Transition(lordToil_Beastman, exitToil);
+		transition3.AddSource(startingToil2);
+		transition3.AddSource(startingToil);
+		transition3.AddTrigger(new Trigger_BecameNonHostileToPlayer());
+		transition3.AddPreAction(new TransitionAction_Message("MessageRaidersLeaving".Translate(faction.def.pawnsPlural.CapitalizeFirst(), faction.Name)));
+		stateGraph.AddTransition(transition3);
 		return stateGraph;
 	}
 

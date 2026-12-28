@@ -49,12 +49,10 @@ public class LordJob_BeastmanHerdstoneWave : LordJob
 			canSteal: false).CreateGraph()).StartingToil;
 
 		var transition = new Transition(stageToil, assaultToil);
-		// The herdstone is the only thing that unleashes a wave. Deliberately no
-		// Trigger_FractionPawnsLost here: the lord gains pawns one birth at a time, so any
-		// fraction trigger fires on the first casualty while the wave is still 2-3 strong.
-		// A poked wave defends itself via LordToil_Stage's Defend duty instead, and the stone
-		// always releases it eventually (critical mass, last shaman down, or stone destroyed).
+		// Released by the herdstone, or early if someone attacks the gathering herd.
+		// The stone notices an early charge and starts the next wave from zero.
 		transition.AddTrigger(new Trigger_Memo(ReleaseMemo));
+		transition.AddTrigger(new Trigger_PawnHarmed(1f, requireInstigatorWithFaction: true));
 		transition.AddPreAction(new TransitionAction_Message(
 			"BEWH.Abhuman.Beastman.HerdstoneWaveAttacks".Translate(faction.def.pawnsPlural.CapitalizeFirst(), faction.Name),
 			MessageTypeDefOf.ThreatBig));

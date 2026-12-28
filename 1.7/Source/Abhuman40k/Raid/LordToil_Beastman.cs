@@ -18,6 +18,16 @@ public class LordToil_Beastman : LordToil
 	
 	private const int WantedShamans = 4;
 
+	// Raising the stone takes minutes; past this the shamans have nothing left to build with.
+	private const int BuildTimeoutTicks = 20000;
+
+	// Pemmican per pawn, a bit over a day's worth, topped up once a day.
+	private const int FoodPerPawn = 40;
+
+	private const int FoodCheckIntervalTicks = 60000;
+
+	private const float FoodSearchRadius = 20f;
+
 	/// <summary>
 	/// How far a shaman may stray from the herdstone. JobGiver_AIDefendPoint takes this from the
 	/// duty, so it doubles as their target-acquire range: roughly bow reach, and they will never
@@ -121,9 +131,6 @@ public class LordToil_Beastman : LordToil
 			list3 = [];
 		}
 		
-		var list4 = new List<Thing>();
-		list2.Add(list4);
-		
 		foreach (var group in list2)
 		{
 			if (!DropCellFinder.TryFindDropSpotNear(Data.siegeCenter, Map, out var pos, allowFogged: false, canRoofPunch: false))
@@ -135,6 +142,42 @@ public class LordToil_Beastman : LordToil
 				thing5.SetForbidden(value: true, warnOnFail: false);
 				GenPlace.TryPlaceThing(thing5, pos, Map, ThingPlaceMode.Near);
 			}
+		}
+
+		TopUpFood();
+	}
+
+	private void TopUpFood()
+	{
+		var missing = lord.ownedPawns.Count * FoodPerPawn;
+		foreach (var cell in GenRadial.RadialCellsAround(Data.siegeCenter, FoodSearchRadius, true))
+		{
+			if (!cell.InBounds(Map))
+			{
+				continue;
+			}
+
+			foreach (var thing in cell.GetThingList(Map))
+			{
+				if (thing.def == ThingDefOf.Pemmican)
+				{
+					missing -= thing.stackCount;
+				}
+			}
+		}
+
+		if (missing <= 0 || !DropCellFinder.TryFindDropSpotNear(Data.siegeCenter, Map, out var pos, allowFogged: false, canRoofPunch: false))
+		{
+			return;
+		}
+
+		while (missing > 0)
+		{
+			var food = ThingMaker.MakeThing(ThingDefOf.Pemmican);
+			food.stackCount = Math.Min(missing, food.def.stackLimit);
+			missing -= food.stackCount;
+			food.SetForbidden(value: true, warnOnFail: false);
+			GenPlace.TryPlaceThing(food, pos, Map, ThingPlaceMode.Near);
 		}
 	}
 
@@ -281,6 +324,10 @@ public class LordToil_Beastman : LordToil
 		{
 			UpdateAllDuties();
 		}
+		if (lord.ticksInToil > 0 && lord.ticksInToil % FoodCheckIntervalTicks == 0)
+		{
+			TopUpFood();
+		}
 		if (Find.TickManager.TicksGame % 500 != 0)
 		{
 			return;
@@ -300,8 +347,10 @@ public class LordToil_Beastman : LordToil
 			return;
 		}
 
-		// Init never got a blueprint down, so there is nothing here for the shamans to raise.
-		if (Data.blueprints.Count == 0)
+		// Nothing left to raise (never placed, or destroyed), or the materials are gone.
+		// Saving prunes destroyed blueprints from the list, so frames have to count too.
+		var hasBuildSite = Data.blueprints.Any(blue => !blue.Destroyed) || Frames.Any(frame => !frame.Destroyed);
+		if (!hasBuildSite || lord.ticksInToil > BuildTimeoutTicks)
 		{
 			lord.ReceiveMemo("NoShaman");
 			return;

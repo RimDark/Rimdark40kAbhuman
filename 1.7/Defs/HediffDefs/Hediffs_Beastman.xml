@@ -90,4 +90,19 @@
         </comps>
     </HediffDef>
 
+    <HediffDef>
+        <defName>BEWH_BeastmanRiftBorn</defName>
+        <label>rift-born</label>
+        <hediffClass>HediffWithComps</hediffClass>
+        <description>Pulled through the herdstone's rift rather than born. It fights to the death, and when it dies the Warp takes back body and gear alike.</description>
+        <scenarioCanAdd>false</scenarioCanAdd>
+        <everCurableByItem>false</everCurableByItem>
+        <isBad>false</isBad>
+        <comps>
+            <li>
+                <compClass>Abhuman40k.HediffComp_RiftBorn</compClass>
+            </li>
+        </comps>
+    </HediffDef>
+
 </Defs>

@@ -14,7 +14,9 @@
         <faction>BEWH_BeastmanFaction</faction>
         <selectionWeightPerPointsCurve>
           <points>
-            <li>0, 0.5</li>
+            <!-- 4 shamans (240) + one beastman (50) -->
+            <li>289, 0</li>
+            <li>290, 0.5</li>
             <li>5000, 1</li>
           </points>
         </selectionWeightPerPointsCurve>

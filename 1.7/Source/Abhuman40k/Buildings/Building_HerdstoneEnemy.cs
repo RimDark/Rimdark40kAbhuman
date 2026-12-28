@@ -320,6 +320,15 @@ public class Building_HerdstoneEnemy : Building
             return;
         }
 
+        // Peace: the lords walk off on their own, the stone just stops birthing.
+        if (!Faction.HostileTo(Faction.OfPlayer))
+        {
+            inert = true;
+            waveLord = null;
+            currentWavePoints = 0f;
+            return;
+        }
+
         if (shamanLord == null)
         {
             if (this.IsHashIntervalTick(FallbackLordSearchInterval, delta))
@@ -330,10 +339,15 @@ public class Building_HerdstoneEnemy : Building
             return;
         }
 
-        if (this.IsHashIntervalTick(ShamanCheckInterval, delta) && AliveShamanCount <= 0)
+        if (this.IsHashIntervalTick(ShamanCheckInterval, delta))
         {
-            GoInert();
-            return;
+            if (AliveShamanCount <= 0)
+            {
+                GoInert();
+                return;
+            }
+
+            DropChargedWave();
         }
 
         if (nextSpawnTick < 0)
@@ -388,6 +402,10 @@ public class Building_HerdstoneEnemy : Building
             return;
         }
 
+        // Never captured alive, never looted
+        pawn.health.overrideDeathOnDownedChance = 1f;
+        pawn.health.AddHediff(Abhuman40kDefOf.BEWH_BeastmanRiftBorn);
+
         GenSpawn.Spawn(pawn, cell, Map);
         EnsureWaveLord().AddPawn(pawn);
 
@@ -419,9 +437,27 @@ public class Building_HerdstoneEnemy : Building
         return available.TryRandomElementByWeight(pair => pair.Value, out var chosen) ? chosen.Key : null;
     }
 
+    // The wave charged early (attacked) or was wiped out: the next one starts from zero.
+    private void DropChargedWave()
+    {
+        if (waveLord == null)
+        {
+            return;
+        }
+
+        if (Map.lordManager.lords.Contains(waveLord) && waveLord.CurLordToil is LordToil_Stage)
+        {
+            return;
+        }
+
+        waveLord = null;
+        currentWavePoints = 0f;
+    }
+
     private Lord EnsureWaveLord()
     {
-        if (waveLord != null && Map.lordManager.lords.Contains(waveLord))
+        DropChargedWave();
+        if (waveLord != null)
         {
             return waveLord;
         }

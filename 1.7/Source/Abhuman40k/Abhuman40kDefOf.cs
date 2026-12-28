@@ -95,4 +95,6 @@ public static class Abhuman40kDefOf
     {
         DefOfHelper.EnsureInitializedInCtor(typeof(Abhuman40kDefOf));
     }
+
+    public static HediffDef BEWH_BeastmanRiftBorn;
 }

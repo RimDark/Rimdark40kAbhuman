@@ -33,14 +33,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Quest\StorytellerCompProperties_NavigatorDowned.cs" />
-    <Compile Remove="Quest\StorytellerComp_NavigatorDowned.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <!-- Krafs.Rimworld.Ref must match the game build in RimWorld\Version.txt; Lib.Harmony.Ref must match the Workshop Harmony 1.7 build -->
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4985-unstable" />
-    <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.3" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.5041" />
+    <PackageReference Include="Lib.Harmony.Ref" Version="3.0.0-rc.11" />
   </ItemGroup>
 
   <ItemGroup>
