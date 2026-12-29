@@ -7,9 +7,12 @@
     <label>herdstone</label>
     <description>No one knows how this pile of junk stays together at all, but whenever anyone tries to destroy it, it proves to be incredibly durable. And worst of all, it causes fleeting rifts in the Warp, allowing malevolent horned creatures to invade this world.</description>
     <thingClass>Abhuman40k.Building_HerdstoneEnemy</thingClass>
-    <!-- Needed for the game to generate a blueprint and frame; hidden from the build menu -->
+    <!-- Needed for the game to generate a blueprint and frame. The place worker hides it from the
+         player's build menu; canGenerateDefaultDesignator would stop ideoligion pawns building it. -->
     <designationCategory>BEWH_RimDarkCategory</designationCategory>
-    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
+    <placeWorkers>
+      <li>Core40k.PlaceWorker_HiddenFromBuildMenu</li>
+    </placeWorkers>
     <rotatable>false</rotatable>
     <altitudeLayer>BuildingOnTop</altitudeLayer>
     <passability>PassThroughOnly</passability>
