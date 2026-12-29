@@ -18,15 +18,35 @@ public class CompAbilityEffect_WarpEyeGaze : CompAbilityEffect
             return;
         }
 
-        if (StunNotKill(targetPawn))
-        {
-            var stunDuration = (int)Math.Max(300, targetPawn.GetStatValue(StatDefOf.PsychicSensitivity) * 300);
-            targetPawn.stances?.stunner.StunFor(stunDuration, parent.pawn);
-        }
-        else
+        if (!StunNotKill(targetPawn))
         {
             targetPawn.Kill(new DamageInfo(Abhuman40kDefOf.BEWH_WarpGaze, 9999f, instigator: parent.pawn));
+            return;
         }
+
+        var stunTicks = StunTicks(targetPawn);
+        if (stunTicks > 0)
+        {
+            targetPawn.stances?.stunner.StunFor(stunTicks, parent.pawn);
+        }
+    }
+
+    private static float Consciousness(Pawn pawn)
+    {
+        return pawn.health.capacities.GetLevel(PawnCapacityDefOf.Consciousness);
+    }
+
+    // Longer for the psychically sensitive, shorter for stronger minds. Zero sensitivity shrugs it off.
+    private int StunTicks(Pawn pawn)
+    {
+        var sensitivity = pawn.GetStatValue(StatDefOf.PsychicSensitivity);
+        if (sensitivity <= 0f)
+        {
+            return 0;
+        }
+
+        var ticks = Props.baseStunTicks * sensitivity / Math.Max(Consciousness(pawn), 0.1f);
+        return (int)Math.Min(Math.Max(ticks, Props.minStunTicks), Props.maxStunTicks);
     }
 
     private bool StunNotKill(Pawn pawn)
@@ -37,6 +57,16 @@ public class CompAbilityEffect_WarpEyeGaze : CompAbilityEffect
         }
 
         if (Props.stunnedNotKilledPawnKindDef.Contains(pawn.kindDef))
+        {
+            return true;
+        }
+
+        if (pawn.GetStatValue(StatDefOf.PsychicSensitivity) <= 0f)
+        {
+            return true;
+        }
+
+        if (Consciousness(pawn) >= Props.surviveConsciousness)
         {
             return true;
         }
@@ -56,6 +86,14 @@ public class CompAbilityEffect_WarpEyeGaze : CompAbilityEffect
             return base.ExtraLabelMouseAttachment(target);
         }
         
-        return StunNotKill(target.Pawn) ? "BEWH.Abhuman.Navigator.WillBeStunned".Translate() : "BEWH.Abhuman.Navigator.WillBeKilled".Translate();
+        if (!StunNotKill(target.Pawn))
+        {
+            return "BEWH.Abhuman.Navigator.WillBeKilled".Translate();
+        }
+
+        var stunTicks = StunTicks(target.Pawn);
+        return stunTicks > 0
+            ? "BEWH.Abhuman.Navigator.WillBeStunned".Translate(stunTicks.TicksToSeconds().ToString("0.#"))
+            : "BEWH.Abhuman.Navigator.WillBeUnaffected".Translate();
     }
 }

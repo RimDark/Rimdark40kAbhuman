@@ -33,7 +33,8 @@
     <BEWH.Abhuman.Ogryn.MissingSlowWitted>{0} does not have gene {1}</BEWH.Abhuman.Ogryn.MissingSlowWitted>
 
     <!-- Navigator -->
-    <BEWH.Abhuman.Navigator.WillBeStunned>Target will be stunned</BEWH.Abhuman.Navigator.WillBeStunned>
+    <BEWH.Abhuman.Navigator.WillBeStunned>Target will be stunned for {0} seconds</BEWH.Abhuman.Navigator.WillBeStunned>
+    <BEWH.Abhuman.Navigator.WillBeUnaffected>Target will be unaffected</BEWH.Abhuman.Navigator.WillBeUnaffected>
     <BEWH.Abhuman.Navigator.WillBeHeld>Target will be held</BEWH.Abhuman.Navigator.WillBeHeld>
     <BEWH.Abhuman.Navigator.HeldInGazeDeaf>{PAWN_labelShort} is psychically deaf and cannot be held.</BEWH.Abhuman.Navigator.HeldInGazeDeaf>
     <BEWH.Abhuman.Navigator.WillBeKilled>Target will die</BEWH.Abhuman.Navigator.WillBeKilled>

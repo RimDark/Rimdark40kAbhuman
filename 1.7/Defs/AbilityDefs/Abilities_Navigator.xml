@@ -10,7 +10,7 @@
   <AbilityDef>
     <defName>BEWH_NavigatorExposeWarpEye</defName>
     <label>piercing gaze</label>
-    <description>The Navigator can open their third eye and delve into the mind of their victim, exposing them to the horrors of the Warp. Only a few are capable of withstanding this ordeal. The rest are doomed to an instant death.</description>
+    <description>The Navigator can open their third eye and delve into the mind of their victim, exposing them to the horrors of the Warp. Only a few are capable of withstanding this ordeal. The rest are doomed to an instant death.\n\nThose with an exceptionally strong mind (115% consciousness or more) are only stunned, for longer the more psychically sensitive they are and shorter the stronger their mind. Those with no psychic sensitivity are unaffected.</description>
     <iconPath>UI/Abilities/BEWH_Ability_NavigatorPiercingGaze</iconPath>
     <cooldownTicksRange>900000</cooldownTicksRange>
     <aiCanUse>false</aiCanUse>
@@ -33,6 +33,8 @@
           <li>BEWH_NavigtorWarpEye</li>
         </stunnedNotKilledGeneDef>
         <stunnedNotKilledPawnKindDef />
+        <surviveConsciousness>1.15</surviveConsciousness>
+        <baseStunTicks>600</baseStunTicks>
       </li>
       <li Class="Core40k.CompProperties_DisableIfApparelCovers">
         <disabledIfCovered>
