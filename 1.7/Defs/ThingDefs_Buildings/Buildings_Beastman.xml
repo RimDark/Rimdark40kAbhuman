@@ -7,6 +7,9 @@
     <label>herdstone</label>
     <description>No one knows how this pile of junk stays together at all, but whenever anyone tries to destroy it, it proves to be incredibly durable. And worst of all, it causes fleeting rifts in the Warp, allowing malevolent horned creatures to invade this world.</description>
     <thingClass>Abhuman40k.Building_HerdstoneEnemy</thingClass>
+    <!-- Needed for the game to generate a blueprint and frame; hidden from the build menu -->
+    <designationCategory>BEWH_RimDarkCategory</designationCategory>
+    <canGenerateDefaultDesignator>false</canGenerateDefaultDesignator>
     <rotatable>false</rotatable>
     <altitudeLayer>BuildingOnTop</altitudeLayer>
     <passability>PassThroughOnly</passability>
