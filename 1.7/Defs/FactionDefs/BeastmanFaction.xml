@@ -103,6 +103,7 @@
                 <commonality>100</commonality>
                 <options>
                     <BEWH_BeastmanFactionBeastman>40</BEWH_BeastmanFactionBeastman>
+                    <BEWH_BeastmanFactionBeastmanArcher>10</BEWH_BeastmanFactionBeastmanArcher>
                     <BEWH_BeastmanFactionMinotaur>10</BEWH_BeastmanFactionMinotaur>
                     <BEWH_BeastmanFactionChieftan>1</BEWH_BeastmanFactionChieftan>
                 </options>
@@ -112,7 +113,8 @@
                 <kindDef>Combat</kindDef>
                 <commonality>30</commonality>
                 <options>
-                    <BEWH_BeastmanFactionBeastman>1</BEWH_BeastmanFactionBeastman>
+                    <BEWH_BeastmanFactionBeastman>4</BEWH_BeastmanFactionBeastman>
+                    <BEWH_BeastmanFactionBeastmanArcher>1</BEWH_BeastmanFactionBeastmanArcher>
                 </options>
             </li>
             <!-- Minotaur Squad -->
@@ -128,6 +130,7 @@
                 <kindDef>Settlement</kindDef>
                 <options>
                     <BEWH_BeastmanFactionBeastman>14</BEWH_BeastmanFactionBeastman>
+                    <BEWH_BeastmanFactionBeastmanArcher>4</BEWH_BeastmanFactionBeastmanArcher>
                     <BEWH_BeastmanFactionMinotaur>8</BEWH_BeastmanFactionMinotaur>
                     <BEWH_BeastmanFactionChieftan>1</BEWH_BeastmanFactionChieftan>
                 </options>

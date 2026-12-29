@@ -76,6 +76,7 @@ public static class Abhuman40kDefOf
     public static PawnKindDef BEWH_HerdstoneBornMinotaur;
     public static PawnKindDef BEWH_BeastmanFactionBeastmanShaman;
     public static PawnKindDef BEWH_BeastmanFactionBeastman;
+    public static PawnKindDef BEWH_BeastmanFactionBeastmanArcher;
     public static PawnKindDef BEWH_BeastmanFactionMinotaur;
     public static PawnKindDef BEWH_NavigatorRescue;
     
@@ -84,6 +85,8 @@ public static class Abhuman40kDefOf
     
     //EffecterDef
     public static EffecterDef BEWH_HerdstoneChant;
+    public static EffecterDef BEWH_HerdstoneRiftOpen;
+    public static EffecterDef BEWH_HerdstoneRiftClose;
 
     //QuestScriptDef
     public static QuestScriptDef BEWH_NavigatorDowned;

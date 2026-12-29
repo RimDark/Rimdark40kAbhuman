@@ -17,6 +17,7 @@
     <altitudeLayer>BuildingOnTop</altitudeLayer>
     <passability>PassThroughOnly</passability>
     <tickerType>Normal</tickerType>
+    <drawerType>MapMeshAndRealTime</drawerType>
     <blockWind>true</blockWind>
     <fillPercent>1</fillPercent>
     <pathCost>50</pathCost>
@@ -51,6 +52,15 @@
         <sameFactionOnly>true</sameFactionOnly>
         <networkWeight>2</networkWeight>
         <requiredGene>BEWH_BeastmanHerdstoneAffinity</requiredGene>
+      </li>
+      <!-- Fire in the barrel at the foot of the stone -->
+      <li Class="CompProperties_FireOverlay">
+        <fireSize>0.85</fireSize>
+        <offset>(0,0,-1.1)</offset>
+      </li>
+      <li Class="CompProperties_Glower">
+        <glowRadius>6</glowRadius>
+        <glowColor>(252,150,90,0)</glowColor>
       </li>
     </comps>
     <specialDisplayRadius>15</specialDisplayRadius>

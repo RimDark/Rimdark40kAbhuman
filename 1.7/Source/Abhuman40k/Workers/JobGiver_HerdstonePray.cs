@@ -43,13 +43,6 @@ public class JobGiver_HerdstonePray : ThinkNode_JobGiver
 
 		var job = JobMaker.MakeJob(Abhuman40kDefOf.BEWH_HerdstonePray, herdstone, cell);
 		job.locomotionUrgency = LocomotionUrgency.Walk;
-
-		// Chanting is a long job, so re-run the think tree once a second while anything hostile
-		// is close. That lets the JobGiver_AIDefendPoint node above this one grab the shaman the
-		// moment something walks into bow range, instead of him praying through the fight.
-		job.expiryInterval = 60;
-		job.checkOverrideOnExpire = true;
-		job.expireRequiresEnemiesNearby = true;
 		return job;
 	}
 

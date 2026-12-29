@@ -33,6 +33,9 @@ public class Building_HerdstoneEnemy : Building
 
     private const int ShamanCheckInterval = 250;
 
+    // Share of plain beastman births that carry a bow, same as the raid groups.
+    private const float ArcherChance = 0.2f;
+
     private const int FallbackLordSearchInterval = 500;
 
     /// <summary>Shamans pray in a ring this far out from the stone, at least.</summary>
@@ -369,8 +372,13 @@ public class Building_HerdstoneEnemy : Building
 
     private PawnKindDef NextPawnKind()
     {
-        return Rand.Chance(MinotaurPercentage.Evaluate(waveNumber))
-            ? Abhuman40kDefOf.BEWH_BeastmanFactionMinotaur
+        if (Rand.Chance(MinotaurPercentage.Evaluate(waveNumber)))
+        {
+            return Abhuman40kDefOf.BEWH_BeastmanFactionMinotaur;
+        }
+
+        return Rand.Chance(ArcherChance)
+            ? Abhuman40kDefOf.BEWH_BeastmanFactionBeastmanArcher
             : Abhuman40kDefOf.BEWH_BeastmanFactionBeastman;
     }
 
@@ -407,6 +415,7 @@ public class Building_HerdstoneEnemy : Building
         pawn.health.AddHediff(Abhuman40kDefOf.BEWH_BeastmanRiftBorn);
 
         GenSpawn.Spawn(pawn, cell, Map);
+        Abhuman40kDefOf.BEWH_HerdstoneRiftOpen.SpawnMaintained(cell, Map);
         EnsureWaveLord().AddPawn(pawn);
 
         currentWavePoints += kind.combatPower;

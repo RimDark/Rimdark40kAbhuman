@@ -25,7 +25,7 @@ public class HediffComp_RiftBorn : HediffComp
 
         if (corpse.MapHeld != null)
         {
-            FleckMaker.ThrowSmoke(corpse.PositionHeld.ToVector3Shifted(), corpse.MapHeld, 1.5f);
+            Abhuman40kDefOf.BEWH_HerdstoneRiftClose.SpawnMaintained(corpse.PositionHeld, corpse.MapHeld);
         }
 
         corpse.Destroy();

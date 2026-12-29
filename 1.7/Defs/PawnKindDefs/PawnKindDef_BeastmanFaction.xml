@@ -5,6 +5,14 @@
         <race>Human</race>
         <defaultFactionType>BEWH_BeastmanFaction</defaultFactionType>
         <invNutrition>2.55</invNutrition>
+        <!-- Tribalwear only: the Neolithic tag also holds the parka, which IndustrialBasic rules out -->
+        <apparelMoney>80~200</apparelMoney>
+        <apparelTags>
+            <li>Neolithic</li>
+        </apparelTags>
+        <apparelDisallowTags>
+            <li>IndustrialBasic</li>
+        </apparelDisallowTags>
         <backstoryCryptosleepCommonality>0</backstoryCryptosleepCommonality>
         <ignoreIdeoApparelColors>true</ignoreIdeoApparelColors>
         <useFactionXenotypes>false</useFactionXenotypes>
@@ -75,6 +83,12 @@
         <defName>BEWH_BeastmanFactionBeastman</defName>
         <label>beastman</label>
         <combatPower>50</combatPower>
+        <weaponMoney>90~250</weaponMoney>
+        <weaponTags>
+            <li>NeolithicMeleeBasic</li>
+            <li>NeolithicMeleeDecent</li>
+            <li>MedievalMeleeDecent</li>
+        </weaponTags>
         <initialWillRange>8~20</initialWillRange>
         <initialResistanceRange>8~20</initialResistanceRange>
         <fixedGender>Male</fixedGender>
@@ -86,6 +100,39 @@
             <li>
                 <skill>Shooting</skill>
                 <range>2~5</range>
+            </li>
+        </skills>
+        <xenotypeSet>
+            <xenotypeChances>
+                <BEWH_Beastman>1</BEWH_Beastman>
+            </xenotypeChances>
+        </xenotypeSet>
+    </PawnKindDef>
+
+    <!-- Faction Beastman archer: the occasional bow in the herd -->
+    <PawnKindDef ParentName="BEWH_BeastmanPawnBase">
+        <defName>BEWH_BeastmanFactionBeastmanArcher</defName>
+        <label>beastman archer</label>
+        <combatPower>50</combatPower>
+        <weaponMoney>80~140</weaponMoney>
+        <weaponTags>
+            <li>NeolithicRangedBasic</li>
+            <li>NeolithicRangedDecent</li>
+        </weaponTags>
+        <initialWillRange>8~20</initialWillRange>
+        <initialResistanceRange>8~20</initialResistanceRange>
+        <fixedGender>Male</fixedGender>
+        <disallowedTraits>
+            <li>Brawler</li>
+        </disallowedTraits>
+        <skills>
+            <li>
+                <skill>Melee</skill>
+                <range>4~7</range>
+            </li>
+            <li>
+                <skill>Shooting</skill>
+                <range>5~9</range>
             </li>
         </skills>
         <xenotypeSet>
@@ -138,6 +185,13 @@
         <defName>BEWH_BeastmanFactionMinotaur</defName>
         <label>minotaur</label>
         <combatPower>80</combatPower>
+        <weaponMoney>200~450</weaponMoney>
+        <weaponTags>
+            <li>NeolithicMeleeDecent</li>
+            <li>NeolithicMeleeAdvanced</li>
+            <li>MedievalMeleeDecent</li>
+            <li>MedievalMeleeAdvanced</li>
+        </weaponTags>
         <initialWillRange>25~40</initialWillRange>
         <initialResistanceRange>25~40</initialResistanceRange>
         <fixedGender>Male</fixedGender>
@@ -163,6 +217,11 @@
         <defName>BEWH_BeastmanFactionChieftan</defName>
         <label>chieftain</label>
         <combatPower>200</combatPower>
+        <weaponMoney>400~800</weaponMoney>
+        <weaponTags>
+            <li>NeolithicMeleeAdvanced</li>
+            <li>MedievalMeleeAdvanced</li>
+        </weaponTags>
         <initialWillRange>65~80</initialWillRange>
         <initialResistanceRange>65~80</initialResistanceRange>
         <fixedGender>Male</fixedGender>

@@ -28,11 +28,7 @@ public class LordToil_Beastman : LordToil
 
 	private const float FoodSearchRadius = 20f;
 
-	/// <summary>
-	/// How far a shaman may stray from the herdstone. JobGiver_AIDefendPoint takes this from the
-	/// duty, so it doubles as their target-acquire range: roughly bow reach, and they will never
-	/// chase past it.
-	/// </summary>
+	// Duty radius for the shamans; also bounds how far out they look for their herdstone.
 	private const float ShamanDefendRadius = 24f;
 
 	/// <summary>Shamans whose work settings have already been locked to construction.</summary>

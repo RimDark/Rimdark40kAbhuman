@@ -42,4 +42,143 @@
     </children>
   </EffecterDef>
 
+  <!-- A rift tears open and something steps out: herdstone births. Built from Core's skip flecks. -->
+  <EffecterDef>
+    <defName>BEWH_HerdstoneRiftOpen</defName>
+    <maintainTicks>90</maintainTicks>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SoundTriggered</subEffecterClass>
+        <soundDef>Psycast_Skip_Entry</soundDef>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>PsycastSkipInnerExit</fleckDef>
+        <color>(0.7, 0.35, 1.0)</color>
+        <burstCount>1</burstCount>
+        <scale>0.75</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>PsycastSkipOuterRingExit</fleckDef>
+        <color>(0.7, 0.35, 1.0)</color>
+        <burstCount>1</burstCount>
+        <scale>0.75</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>PsycastSkipFlashExit</fleckDef>
+        <color>(0.7, 0.35, 1.0)</color>
+        <initialDelayTicks>12</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.75</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>PlainFlash</fleckDef>
+        <initialDelayTicks>14</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>3.5</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+        <color>(0.62, 0.25, 0.9)</color>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>ElectricalSpark</fleckDef>
+        <initialDelayTicks>16</initialDelayTicks>
+        <burstCount>3~5</burstCount>
+        <positionRadius>0.9</positionRadius>
+        <scale>1.6</scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>Smoke</fleckDef>
+        <initialDelayTicks>14</initialDelayTicks>
+        <burstCount>3~4</burstCount>
+        <positionRadius>0.5</positionRadius>
+        <scale>0.7~1.2</scale>
+        <speed>0.2~0.6</speed>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <color>(0.28, 0.14, 0.38)</color>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
+
+  <!-- The rift snaps shut over a fallen herdstone-born and takes the body with it. -->
+  <EffecterDef>
+    <defName>BEWH_HerdstoneRiftClose</defName>
+    <maintainTicks>90</maintainTicks>
+    <children>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>PsycastSkipFlashEntry</fleckDef>
+        <color>(0.7, 0.35, 1.0)</color>
+        <burstCount>1</burstCount>
+        <scale>0.75</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggered</subEffecterClass>
+        <fleckDef>PlainFlash</fleckDef>
+        <burstCount>1</burstCount>
+        <scale>3.5</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+        <color>(0.62, 0.25, 0.9)</color>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>PsycastSkipInnerEntry</fleckDef>
+        <color>(0.7, 0.35, 1.0)</color>
+        <initialDelayTicks>11</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.75</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>PsycastSkipOuterRingEntry</fleckDef>
+        <color>(0.7, 0.35, 1.0)</color>
+        <initialDelayTicks>11</initialDelayTicks>
+        <burstCount>1</burstCount>
+        <scale>0.75</scale>
+        <rotation>0~0</rotation>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>ElectricalSpark</fleckDef>
+        <initialDelayTicks>5</initialDelayTicks>
+        <burstCount>3~5</burstCount>
+        <positionRadius>0.9</positionRadius>
+        <scale>1.6</scale>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+      <li>
+        <subEffecterClass>SubEffecter_SprayerTriggeredDelayed</subEffecterClass>
+        <fleckDef>Smoke</fleckDef>
+        <initialDelayTicks>20</initialDelayTicks>
+        <burstCount>2~3</burstCount>
+        <positionRadius>0.5</positionRadius>
+        <scale>0.7~1.2</scale>
+        <speed>0.2~0.6</speed>
+        <fleckUsesAngleForVelocity>true</fleckUsesAngleForVelocity>
+        <color>(0.28, 0.14, 0.38)</color>
+        <spawnLocType>OnSource</spawnLocType>
+      </li>
+    </children>
+  </EffecterDef>
+
 </Defs>
