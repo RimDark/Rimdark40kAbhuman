@@ -10,7 +10,7 @@
   <AbilityDef>
     <defName>BEWH_NavigatorExposeWarpEye</defName>
     <label>piercing gaze</label>
-    <description>The Navigator can open their third eye and delve into the mind of their victim, exposing them to the horrors of the Warp. Only a few are capable of withstanding this ordeal. The rest are doomed to an instant death.\n\nThose with an exceptionally strong mind (115% consciousness or more) are only stunned, for longer the more psychically sensitive they are and shorter the stronger their mind. Those with no psychic sensitivity are unaffected.</description>
+    <description>The Navigator opens their third eye and delves into the victim's mind, exposing them to the horrors of the Warp. Only a few can withstand this ordeal. The rest are doomed to instant death.\n\nPawns with high mental fortitude (consciousness of 115% and more) are only stunned, with longer durations for those with greater psychic sensitivity. Those without psychic sensitivity are unaffected.</description>
     <iconPath>UI/Abilities/BEWH_Ability_NavigatorPiercingGaze</iconPath>
     <cooldownTicksRange>900000</cooldownTicksRange>
     <aiCanUse>false</aiCanUse>

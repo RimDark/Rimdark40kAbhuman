@@ -310,7 +310,6 @@
                 <texPaths>
                     <li>Things/Pawn/Humanlike/Minotaur/HeadAttachments/Ears/BEWH_MinotaurEars1</li>
                     <li>Things/Pawn/Humanlike/Minotaur/HeadAttachments/Ears/BEWH_MinotaurEars2</li>
-                    <li>Things/Pawn/Humanlike/Minotaur/HeadAttachments/Ears/BEWH_MinotaurEars3</li>
                 </texPaths>
                 <colorType>Skin</colorType>
                 <parentTagDef>Head</parentTagDef>
