@@ -24,6 +24,7 @@
         <canSiege>true</canSiege>
         <canStageAttacks>true</canStageAttacks>
         <permanentEnemy>false</permanentEnemy>
+        <naturalEnemy>true</naturalEnemy>
         <techLevel>Medieval</techLevel>
         <rescueesCanJoin>false</rescueesCanJoin>
 
