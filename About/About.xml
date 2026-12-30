@@ -7,7 +7,7 @@
 	</supportedVersions>
 	<packageId>Phonicmas.RimDark.Abhuman</packageId>
 	<modVersion>1.0.28</modVersion>
-	<description>RimDark 40k - Abhumans. Adds the abhumans of the Imperium as xenotypes: Ogryns, Ratlings, Felinids, Navigators and Beastmen, along with the Minotaurs born of the herdstone. Each comes with its own genes, and several have their own mechanics: Navigators can travel through the warp and use their warp eye in combat, Beastmen raise herdstones and raid with them, and a downed Navigator may call for rescue.</description>
+	<description>RimDark 40k - Abhumans. Adds the abhumans of the Imperium as xenotypes: Ogryns, Ratlings, Felinids, Navigators and Beastmen, along with the Minotaurs born of the herdstone. Each comes with its own genes, and several have their own mechanics: Beastmen use their Herdstones to launch raids against your colony, and a special rescue quest offers a chance to recruit a Navigator - a powerful pawn, that can travel through the warp and use their warp eye in combat.</description>
 	<modDependencies>
 		<li>
 			<packageId>Ludeon.RimWorld.Biotech</packageId>
